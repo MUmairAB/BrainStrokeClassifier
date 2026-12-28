@@ -1,8 +1,10 @@
 # BrainStrokeClassifier API
 
-This repo contains the source code for the Python-based Brain Stoke Diagnostic package. The package is published on Python's open-source platform [PyPI](https://pypi.org/project/BrainStrokeClassifier/). It takes a couple of data points regarding the patient's health and uses a pre-trained state-of-the-art machine learning model to diagnose whether the patient has a brain stroke or not.
+This repo contains the source code of BrainStrokeClassifier, a small Python package for stroke prediction. The package is published on Python's open-source platform [PyPI](https://pypi.org/project/BrainStrokeClassifier/). It takes seven values about a person's health and uses a pre-trained XGBoost model to predict the stroke label (1 or 0).
 
-[![Python 3.9](https://img.shields.io/badge/python-3.6-blue.svg)](https://www.python.org/downloads/release/python-360/)
+**This is a learning project, not a medical device. Do not use it for diagnosis.**
+
+[![Python 3.9](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 # Functionality of the BrainStrokeClassifier
 
 The package includes a trained Machine Learning model to predict Brain Stroke
@@ -16,7 +18,7 @@ vulnerability. The model can be accessed as **BStClassifier** utility. You can u
 6. Your average blood glucose level
 7. Your Body Mass Index (BMI)
 
-It classifies whether you are vulnerable to or had brain stroke, or not.
+**BStClassifier(X)** returns one value for each row: 1 for the stroke class and 0 for the no-stroke class.
  
 ## Input type
 
@@ -32,13 +34,13 @@ The input can be:
 
 # About the Machine Learning model
 
-The Machine Learning model is a Pipeline of Standard Scaler and XGBoost Classifier. You can check the notebook where the model is trained through the [github](https://github.com/MUmairAB/Stroke-Prediction-using-Machine-Learning/blob/a0c9126b4f8c55ea528b1f60354f441148173567/stroke-prediction.ipynb)
+The Machine Learning model is a Pipeline of Standard Scaler and XGBoost Classifier. It is included in the package, so predictions work without an internet connection. You can check the notebook where the model is trained through the [github](https://github.com/MUmairAB/Stroke-Prediction-using-Machine-Learning/blob/a0c9126b4f8c55ea528b1f60354f441148173567/stroke-prediction.ipynb)
 
 # Package Installation
 
 Make sure you have Python installed in your system. Then, run the following command in the command window.
  ```
-  !pip install BrainStrokeClassifier
+  pip install BrainStrokeClassifier
   ```
 
 # Example Code
@@ -46,9 +48,6 @@ Make sure you have Python installed in your system. Then, run the following comm
  ```
 # test.py
 
-
-# Package installation
-!pip install BrainStrokeClassifier
 
 # Loading package
 from BrainStrokeClassifier import BStClassifier
@@ -64,9 +63,18 @@ df = pd.DataFrame(x)
 prediction = BStClassifier(df)
 print(prediction)
  ```
+# Tests
+
+To run the tests, clone the repository and use the following commands.
+
+```
+pip install -e ".[test]"
+pytest
+```
+
 # For Suggestions
 
-**If you have any suggestions or improvements, please fork the package on [issues](https://github.com/MUmairAB/BrainStrokeClassifier/issues)**
+**If you have any suggestions or improvements, please open an [issue](https://github.com/MUmairAB/BrainStrokeClassifier/issues)**
 
 # Credits
 
