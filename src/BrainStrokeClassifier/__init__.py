@@ -24,10 +24,9 @@ the input can be:
 
 Use Case:
 
-# Package installation
-!pip install BrainStrokeClassifier
-
 # Loading package
+import numpy as np
+import pandas as pd
 from BrainStrokeClassifier import BStClassifier
 
 x = np.array([[0,67,0,1,0,228.69,36.6],
@@ -39,10 +38,15 @@ print(prediction)
 
 
 """
+import pickle
+from functools import lru_cache
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-import pickle
-import requests
+
+
+MODEL_PATH = Path(__file__).with_name('trained_model.pkl')
 
 
 
@@ -121,11 +125,12 @@ def input_manipulation(user_input):
     
     
 ###############    Import Machine Learning model    ############
+@lru_cache(maxsize=1)
 def load_model():
-    url = "https://github.com/MUmairAB/Stroke-Prediction-using-Machine-Learning/blob/main/trained_model.sav?raw=true"
-    r = requests.get(url)
-    model = pickle.loads(r.content)
-    return model
+    """Load the bundled model once and reuse it for later predictions."""
+    # Unpickling can run code, so only the file shipped with the package is read.
+    with MODEL_PATH.open('rb') as model_file:
+        return pickle.load(model_file)
 
 
     
